@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-textPrimary font-sans leading-relaxed selection:bg-primary/30 antialiased;
+  }
+}
+
+@layer components {
+  /* Terminal style text inputs */
+  .terminal-input {
+    @apply bg-background border border-border rounded px-4 py-2 text-primary font-mono focus:outline-none focus:border-primary transition-colors w-full placeholder-primary/30;
+  }
+
+  /* Core Card with glowing left border */
+  .ctf-card {
+    @apply bg-surface border border-border rounded shadow-md relative overflow-hidden transition-all duration-300;
+  }
+  
+  .ctf-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-1 h-full bg-border transition-all duration-300;
+  }
+  
+  .ctf-card:hover::before {
+    @apply bg-primary shadow-[0_0_8px_#00ff88];
+  }
+
+  /* Fancy animated glow for buttons/cards when solved or special */
+  .glow-green {
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+  }
+
+  /* Custom Scrollbar for a sleek look */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded hover:bg-primary/50 transition-colors;
+  }
+}
